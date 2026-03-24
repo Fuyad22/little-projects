@@ -1,0 +1,149 @@
+:root {
+	--bg-1: #102a43;
+	--bg-2: #0f5132;
+	--bg-3: #1f2937;
+	--card: rgba(7, 24, 40, 0.78);
+	--text-main: #e6f1ff;
+	--text-soft: #b9d2ef;
+	--number-btn: #234e70;
+	--operator-btn: #14b8a6;
+	--equals-btn: #f97316;
+	--action-btn: #ef4444;
+	--btn-shadow: 0 14px 25px rgba(0, 0, 0, 0.25);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+	color: var(--text-main);
+	background: linear-gradient(125deg, var(--bg-1), var(--bg-2), var(--bg-3));
+	background-size: 220% 220%;
+	animation: gradientShift 12s ease infinite;
+}
+
+.page-wrap {
+	min-height: 100vh;
+	display: grid;
+	place-items: center;
+	padding: 24px;
+}
+
+.calculator-card {
+	width: min(94vw, 380px);
+	padding: 20px;
+	border-radius: 22px;
+	background: var(--card);
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	backdrop-filter: blur(8px);
+	box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+	animation: cardRise 600ms ease;
+}
+
+.label {
+	margin: 0 0 14px;
+	font-size: 0.85rem;
+	text-transform: uppercase;
+	letter-spacing: 0.13rem;
+	color: var(--text-soft);
+}
+
+#display {
+	width: 100%;
+	border: none;
+	outline: none;
+	border-radius: 14px;
+	padding: 18px 16px;
+	margin-bottom: 14px;
+	text-align: right;
+	font-size: 2rem;
+	font-weight: 700;
+	color: var(--text-main);
+	background: rgba(8, 37, 58, 0.9);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+#buttons {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.btn {
+	border: none;
+	border-radius: 12px;
+	min-height: 56px;
+	font-size: 1.2rem;
+	font-weight: 700;
+	cursor: pointer;
+	color: #ffffff;
+	background: var(--number-btn);
+	box-shadow: var(--btn-shadow);
+	transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn:hover {
+	transform: translateY(-3px) scale(1.01);
+	filter: brightness(1.08);
+}
+
+.btn:active {
+	transform: translateY(1px) scale(0.98);
+	box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.operator {
+	background: var(--operator-btn);
+}
+
+.equals {
+	background: var(--equals-btn);
+}
+
+.action {
+	background: var(--action-btn);
+}
+
+@keyframes gradientShift {
+	0% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
+}
+
+@keyframes cardRise {
+	from {
+		opacity: 0;
+		transform: translateY(18px) scale(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+@media (max-width: 430px) {
+	.calculator-card {
+		padding: 16px;
+		border-radius: 18px;
+	}
+
+	#display {
+		font-size: 1.7rem;
+		min-height: 70px;
+	}
+
+	.btn {
+		min-height: 52px;
+		font-size: 1.1rem;
+	}
+}
